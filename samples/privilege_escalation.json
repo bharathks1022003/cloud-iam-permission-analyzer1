@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployWorkloads",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole",
+        "lambda:CreateFunction",
+        "lambda:UpdateFunctionCode",
+        "cloudformation:CreateStack"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ChangePolicyVersions",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreatePolicyVersion",
+        "iam:SetDefaultPolicyVersion"
+      ],
+      "Resource": "arn:aws:iam::123456789012:policy/TeamDeploymentPolicy"
+    }
+  ]
+}

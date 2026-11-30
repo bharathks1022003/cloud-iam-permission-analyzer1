@@ -1,0 +1,8 @@
+streamlit>=1.37,<2
+fastapi>=0.110,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.7,<3
+boto3>=1.34,<2
+plotly>=5.22,<7
+pandas>=2.2,<3
+requests>=2.32,<3

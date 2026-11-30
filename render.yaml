@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: cloud-iam-analyzer-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: IAM_ANALYZER_DB
+        value: data/iam_analyzer.db
+
+  - type: web
+    name: cloud-iam-analyzer-dashboard
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address=0.0.0.0 --server.port $PORT
+    envVars:
+      - key: API_BASE_URL
+        fromService:
+          type: web
+          name: cloud-iam-analyzer-api
+          property: host
